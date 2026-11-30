@@ -42,13 +42,14 @@
 
     <section class="scheda">
       <h2>3. Scarica il file di configurazione</h2>
-      <p class="testo-grande">Tocca il tasto qui sotto per scaricare il pacchetto <strong>HandySmart_Macro.zip</strong> nella cartella <strong>Download</strong>, poi aprilo per estrarre il file <strong>.mdr</strong>:</p>
-      <a href="HandySmart_Macro.zip" download class="btn-macro">📥 SCARICA FILE MACRO (.zip)</a>
+      <p class="testo-grande">Tocca il tasto qui sotto per salvare il file <strong>.mdr</strong> nella cartella <strong>Download</strong> del telefono:</p>
+      <button type="button" onclick="scaricaMacro()" class="btn-macro" style="width:100%; border:none;">📥 SCARICA FILE MACRO (.mdr)</button>
+      <p id="esito-macro" class="testo-grande" style="margin-top:10px; color:#ffd60a; font-weight:bold; text-align:center;"></p>
     </section>
 
     <section class="scheda">
       <h2>4. Importa il file dentro MacroDroid</h2>
-      <p class="testo-grande">Apri <strong>MacroDroid</strong>, tocca il riquadro <strong>Esporta / Importa</strong> (vedi foto), scegli <strong>Importa</strong> e seleziona il file <strong>.mdr</strong> estratto:</p>
+      <p class="testo-grande">Apri <strong>MacroDroid</strong>, tocca il riquadro <strong>Esporta / Importa</strong> (vedi foto), scegli <strong>Importa</strong> e seleziona il file <strong>HandySmart_Web1_macro291126.mdr</strong> nella cartella <strong>Download</strong>:</p>
       <img src="macrodroid_importa.jpg" alt="Tasto Esporta Importa in MacroDroid" style="width:100%; border-radius:12px; border:2px solid #ffd60a; margin-top:10px;">
     </section>
 
@@ -70,5 +71,7 @@
       <a href="guida2.html" class="btn-nav">Avanti ➡</a>
     </nav>
   </main>
+
+  <script src="js/macro_dati.js?v=1"></script>
 </body>
 </html>
