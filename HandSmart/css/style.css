@@ -22,24 +22,24 @@ body, html {
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  padding: 10px;
+  padding: 8px;
   text-align: center;
   background-color: #1e1e1e;
   border-right: 3px solid #333333;
 }
 
-.intestazione-sx { width: 100%; display: flex; flex-direction: column; gap: 4px; }
-.titolo-app { font-size: 1.55rem; font-weight: bold; color: #ffd54f; letter-spacing: 0.5px; }
-.sottotitolo-app { font-size: 0.85rem; color: #e0e0e0; margin-bottom: 4px; }
+.intestazione-sx { width: 100%; display: flex; flex-direction: column; gap: 3px; }
+.titolo-app { font-size: 1.5rem; font-weight: bold; color: #ffd54f; letter-spacing: 0.5px; }
+.sottotitolo-app { font-size: 0.82rem; color: #e0e0e0; margin-bottom: 3px; }
 
-.btn-autore {
+.btn-autore, .btn-rubrica {
   width: 100%;
-  min-height: 44px;
+  min-height: 42px;
   border-radius: 12px;
   background-color: #263238;
   color: #90caf9;
   border: 2px solid #90caf9;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: bold;
   padding: 4px;
   display: flex;
@@ -48,10 +48,12 @@ body, html {
   text-decoration: none;
 }
 
+.btn-rubrica { color: #ffd54f; border-color: #ffd54f; font-size: 1rem; }
 .info-contatto { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; }
-.avatar { font-size: 4.3rem; margin-bottom: 8px; }
-#nome-contatto { font-size: 2rem; line-height: 1.2; word-break: break-word; }
-.stato { margin-top: 10px; font-size: 1.15rem; color: #ffd54f; font-weight: bold; }
+.avatar { font-size: 4rem; margin-bottom: 6px; display: flex; align-items: center; justify-content: center; }
+.foto-contatto { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; border: 3px solid #ffd54f; }
+#nome-contatto { font-size: 1.95rem; line-height: 1.15; word-break: break-word; }
+.stato { margin-top: 8px; font-size: 1.1rem; color: #ffd54f; font-weight: bold; }
 
 .pulsantiera {
   width: 54%;
@@ -61,7 +63,7 @@ body, html {
   padding: 8px;
 }
 
-.riga-top-dx { display: flex; gap: 8px; height: 68px; flex-shrink: 0; }
+.riga-top-dx { display: flex; gap: 8px; height: 66px; flex-shrink: 0; }
 
 .btn-mini {
   border-radius: 14px;
@@ -93,7 +95,7 @@ body, html {
   padding: 6px;
 }
 
-.btn:active, .btn-mini:active, .btn-autore:active { transform: scale(0.96); }
+.btn:active, .btn-mini:active, .btn-autore:active, .btn-rubrica:active { transform: scale(0.96); }
 .btn-chiama { background-color: #2e7d32; }
 .btn-vocale { background-color: #0277bd; }
 .btn-nav { background-color: #424242; font-size: 1.7rem; border: 2px solid #757575; }
