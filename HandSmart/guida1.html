@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guida 1 - Configurazione Caregiver</title>
+  <link rel="stylesheet" href="css/guida.css?v=5">
+</head>
+<body>
+  <a href="handsmart.html" class="btn-casa" aria-label="Torna a HandSmart">🏠</a>
+
+  <main class="contenitore">
+    <header class="intestazione">
+      <h1>Guida 1 di 6</h1>
+      <p class="sottotitolo">Configurazione per il caregiver (da fare 1 sola volta)</p>
+    </header>
+
+    <section class="scheda">
+      <h2>1. Scarica MacroDroid</h2>
+      <p class="testo-grande">Tocca il tasto qui sotto per aprire direttamente il <strong>Play Store</strong>, poi tocca il pulsante verde <strong>Installa</strong> e infine <strong>Apri</strong>.</p>
+      <a href="#playstore" onclick="window.location.href='market:'+String.fromCharCode(47,47)+'details?id=com.arlosoft.macrodroid';return false;" class="btn-avvia">📲 APRI MACRODROID SU PLAY STORE</a>
+      <div class="box-svg">
+        <svg viewBox="0 0 320 76" role="img" aria-label="Tasto installa Play Store">
+          <rect x="8" y="8" width="304" height="60" rx="12" fill="#1e293b" stroke="#60a5fa"/>
+          <text x="24" y="44" fill="#fff" font-size="16" font-weight="bold">MacroDroid</text>
+          <rect x="180" y="18" width="118" height="40" rx="20" fill="#16a34a"/>
+          <text x="239" y="44" fill="#fff" font-size="16" font-weight="bold" text-anchor="middle">Installa</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="scheda">
+      <h2>2. Dai TUTTI i permessi e libera la Batteria</h2>
+      <p class="testo-grande"><strong>PASSO PIÙ IMPORTANTE:</strong> Quando apri MacroDroid, tocca <strong>Consenti / OK</strong> a <strong>TUTTI</strong> i permessi richiesti:</p>
+      <div style="background:#0b0f19; border:3px solid #ffd60a; border-radius:14px; padding:14px; margin-top:12px; font-size:1.15rem; line-height:1.5;">
+        <p style="color:#ffd60a; font-weight:bold; margin-bottom:8px;">⚠️ Permessi obbligatori MacroDroid:</p>
+        <p style="margin-bottom:8px;">✅ <strong>Accessibilità</strong> e <strong>Sovraimpressione</strong> ➡ <strong>CONSENTI</strong></p>
+        <p style="margin-bottom:8px;">✅ <strong>Notifiche</strong>, <strong>Contatti</strong> e <strong>Telefono</strong> ➡ <strong>CONSENTI</strong></p>
+        <p style="color:#93c5fd;">🔋 <strong>Batteria</strong> ➡ Scegli <strong>Nessuna restrizione</strong> (o <em>Non ottimizzare</em>), altrimenti Android chiude i tasti laterali.</p>
+      </div>
+    </section>
+
+    <section class="scheda">
+      <h2>3. Scarica il file di configurazione</h2>
+      <p class="testo-grande">Tocca il tasto qui sotto per salvare il file <strong>.mdr</strong> nella cartella <strong>Download</strong> del telefono:</p>
+      <button id="btn-dl-macro" type="button" class="btn-macro" style="width:100%; border:none;">📥 SCARICA FILE MACRO (.mdr)</button>
+      <p id="esito-macro" class="testo-grande" style="margin-top:10px; color:#ffd60a; font-weight:bold; text-align:center;"></p>
+    </section>
+
+    <section class="scheda">
+      <h2>4. Importa il file dentro MacroDroid</h2>
+      <p class="testo-grande">Apri <strong>MacroDroid</strong> e tocca <strong>Esporta / Importa</strong> (vedi foto), poi scegli <strong>Importa</strong>. Se si apre la schermata <em>Recenti</em>, tocca le <strong>3 linee ≡</strong> in alto a sinistra, scegli <strong>Download</strong> e tocca il file <strong>HandySmart_Web1_macro291126.mdr</strong>:</p>
+      <img src="macrodroid_importa.jpg" alt="Tasto Esporta Importa in MacroDroid" style="width:100%; border-radius:12px; border:2px solid #ffd60a; margin-top:10px;">
+    </section>
+
+    <section class="scheda">
+      <h2>5. Salva la Rubrica e metti l'icona sulla Home</h2>
+      <p class="testo-grande">In HandSmart tocca <strong>⚙️ Rubrica</strong> in basso a sinistra per inserire i contatti e le foto. Poi su Chrome tocca i <strong>3 puntini ⋮</strong> in alto a destra e scegli <strong>Aggiungi a schermata Home</strong>.</p>
+    </section>
+
+    <nav class="barra-nav">
+      <a href="intro.html" class="btn-nav indice">🏠 Indice</a>
+      <a href="guida2.html" class="btn-nav">Avanti ➡</a>
+    </nav>
+  </main>
+
+  <script>
+    document.getElementById("btn-dl-macro").addEventListener("click", async function() {
+      const esito = document.getElementById("esito-macro");
+      esito.textContent = "⏳ Preparazione file...";
+      try {
+        const risp = await fetch("HandySmart_Macro.txt?t=" + Date.now());
+        if (!risp.ok) throw new Error("HTTP " + risp.status);
+        const testo = await risp.text();
+        const blob = new Blob(Array.of(testo), { type: "application/octet-stream" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "HandySmart_Web1_macro291126.mdr";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        esito.textContent = "✅ Scaricato! Ora vai al Passo 4.";
+      } catch (e) {
+        esito.textContent = "⚠️ Errore: " + e.message;
+      }
+    });
+  </script>
+</body>
+</html>

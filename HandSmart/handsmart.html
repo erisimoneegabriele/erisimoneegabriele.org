@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <link rel="icon" type="image/png" sizes="512x512" href="icona.png?v=2">
+  <link rel="apple-touch-icon" sizes="512x512" href="icona.png?v=2">
+  <link rel="shortcut icon" href="icona.png?v=2">
+  <title>HandSmart - Il cellulare in una mano</title>
+  <link rel="stylesheet" href="css/style.css?v=5">
+</head>
+<body>
+  <main class="contenitore">
+    <section class="scheda-contatto" aria-live="polite">
+      <div class="intestazione-sx">
+        <div class="titolo-app">HandSmart</div>
+        <div class="sottotitolo-app">Il cellulare in una mano</div>
+        <a id="btn-autore" class="btn-autore" href="#autore">
+          💬 Ing. Simone Soria
+        </a>
+      </div>
+      <div class="info-contatto">
+        <div id="avatar-box" class="avatar">👤</div>
+        <h1 id="nome-contatto">Caricamento...</h1>
+        <p id="stato-azione" class="stato">Pronto</p>
+      </div>
+      <a href="rubrica.html" class="btn-rubrica">⚙️ Rubrica</a>
+    </section>
+
+    <nav class="pulsantiera" aria-label="Comandi pollice destro">
+      <div class="riga-top-dx">
+        <a href="intro.html" class="btn-mini btn-guida" aria-label="Guida">?</a>
+        <button id="btn-tts" class="btn-mini btn-tts attivo" type="button" aria-pressed="true">
+          🔊 Voce
+        </button>
+      </div>
+      <button id="btn-chiama" class="btn btn-chiama" type="button">
+        📞 CHIAMA
+      </button>
+      <button id="btn-vocale" class="btn btn-vocale" type="button">
+        💬 APRI CHAT
+      </button>
+      <button id="btn-su" class="btn btn-nav" type="button">
+        ▲ SU
+      </button>
+      <button id="btn-giu" class="btn btn-nav" type="button">
+        ▼ GIÙ
+      </button>
+    </nav>
+  </main>
+
+  <script src="js/rubrica.js?v=5"></script>
+  <script src="js/tts.js?v=5"></script>
+  <script src="js/handsmart.js?v=5"></script>
+</body>
+</html>
