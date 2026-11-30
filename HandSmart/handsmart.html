@@ -2,46 +2,55 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HandSmart - Guida e Introduzione</title>
-  <link rel="stylesheet" href="css/guida.css?v=4">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <link rel="icon" type="image/png" sizes="512x512" href="icona.png?v=2">
+  <link rel="apple-touch-icon" sizes="512x512" href="icona.png?v=2">
+  <link rel="shortcut icon" href="icona.png?v=2">
+  <title>HandSmart - Il cellulare in una mano</title>
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
-  <a href="handsmart.html" class="btn-casa" aria-label="Torna a HandSmart">🏠</a>
-
   <main class="contenitore">
-    <header class="intestazione">
-      <h1>📱 HandSmart</h1>
-      <p class="sottotitolo">Il cellulare in una mano</p>
-      <p class="autore">Ideato e sviluppato dall'Ing. Simone Soria (WhatsApp 3338954485)</p>
-    </header>
+    <section class="scheda-contatto" aria-live="polite">
+      <div class="intestazione-sx">
+        <div class="titolo-app">HandSmart</div>
+        <div class="sottotitolo-app">Il cellulare in una mano</div>
+        <a id="btn-autore" class="btn-autore" href="#autore">
+          💬 Ing. Simone Soria
+        </a>
+      </div>
+      <div class="info-contatto">
+        <div id="avatar-box" class="avatar">👤</div>
+        <h1 id="nome-contatto">Caricamento...</h1>
+        <p id="stato-azione" class="stato">Pronto</p>
+      </div>
+      <a href="rubrica.html" class="btn-rubrica">⚙️ Rubrica</a>
+    </section>
 
-    <a href="handsmart.html" class="btn-avvia">🚀 VAI ALL'APP</a>
-    <a href="animazione.html" class="btn-macro">🎬 GUARDA L'ANIMAZIONE GUIDATA</a>
-
-    <nav class="indice-guide" aria-label="Elenco delle 5 guide">
-      <h2>📖 Guide Passo-Passo</h2>
-      <a href="guida1.html" class="voce-guida">
-        <span class="num">1</span>
-        <span>Configurazione (per il caregiver)</span>
-      </a>
-      <a href="guida2.html" class="voce-guida">
-        <span class="num">2</span>
-        <span>Scorrere i contatti e attivare la Voce</span>
-      </a>
-      <a href="guida3.html" class="voce-guida">
-        <span class="num">3</span>
-        <span>Fare una telefonata diretta</span>
-      </a>
-      <a href="guida4.html" class="voce-guida">
-        <span class="num">4</span>
-        <span>Inviare e ascoltare su WhatsApp</span>
-      </a>
-      <a href="guida5.html" class="voce-guida">
-        <span class="num">5</span>
-        <span>Leggere messaggi e ascoltare vocali</span>
-      </a>
+    <nav class="pulsantiera" aria-label="Comandi pollice destro">
+      <div class="riga-top-dx">
+        <a href="handsmart_intro.html" class="btn-mini btn-guida" aria-label="Guida">?</a>
+        <button id="btn-tts" class="btn-mini btn-tts attivo" type="button" aria-pressed="true">
+          🔊 Voce
+        </button>
+      </div>
+      <button id="btn-chiama" class="btn btn-chiama" type="button">
+        📞 CHIAMA
+      </button>
+      <button id="btn-vocale" class="btn btn-vocale" type="button">
+        💬 APRI CHAT
+      </button>
+      <button id="btn-su" class="btn btn-nav" type="button">
+        ▲ SU
+      </button>
+      <button id="btn-giu" class="btn btn-nav" type="button">
+        ▼ GIÙ
+      </button>
     </nav>
   </main>
+
+  <script src="js/rubrica.js?v=5"></script>
+  <script src="js/tts.js?v=5"></script>
+  <script src="js/handsmart.js?v=5"></script>
 </body>
 </html>
