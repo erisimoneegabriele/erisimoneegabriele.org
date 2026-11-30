@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rubrica HandSmart</title>
-  <link rel="stylesheet" href="css/guida.css?v=3">
+  <link rel="stylesheet" href="css/guida.css?v=6">
   <style>
-    .campo { width: 100%; padding: 12px; margin-top: 8px; font-size: 1.15rem; border-radius: 10px; border: 2px solid #60a5fa; background: #0b0f19; color: #fff; }
-    .riga-foto { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
-    .anteprima { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid #ffd60a; background: #223154; display: flex; align-items: center; justify-content: center; font-size: 2rem; flex-shrink: 0; }
-    .btn-tel { width: 100%; margin-top: 10px; padding: 12px; border-radius: 10px; border: 2px solid #fff; background: #0277bd; color: #fff; font-size: 1.1rem; font-weight: bold; }
-    .lbl-foto { flex: 1; text-align: center; padding: 12px; border-radius: 10px; border: 2px solid #ffd60a; background: #223154; font-weight: bold; font-size: 1.05rem; }
+    .campo { width: 100%; padding: 14px; font-size: 1.2rem; border-radius: 10px; border: 2px solid #60a5fa; background: #0b0f19; color: #fff; margin-bottom: 10px; }
+    .btn-tel { width: 100%; padding: 12px; font-size: 1.1rem; font-weight: bold; border-radius: 10px; border: 2px solid #ffd60a; background: #223154; color: #ffd60a; margin-bottom: 10px; }
+    .riga-foto { display: flex; align-items: center; gap: 12px; }
+    .anteprima { width: 64px; height: 64px; border-radius: 50%; border: 2px solid #ffd60a; background: #0b0f19; display: flex; align-items: center; justify-content: center; font-size: 2rem; object-fit: cover; flex-shrink: 0; }
+    .lbl-foto { flex: 1; padding: 14px; text-align: center; background: #1e293b; border: 2px solid #93c5fd; border-radius: 10px; font-weight: bold; font-size: 1.1rem; }
   </style>
 </head>
 <body>
@@ -22,15 +22,13 @@
       <p class="sottotitolo">Compila a mano o scegli dal telefono</p>
     </header>
 
-    <div id="lista-moduli"></div>
+    <button id="btn-salva" class="btn-avvia" type="button">💾 SALVA RUBRICA</button>
+    <p id="esito-salva" class="testo-grande" style="text-align:center; color:#ffd60a; font-weight:bold; margin-bottom:14px;"></p>
 
-    <button id="btn-salva" class="btn-avvia" type="button">
-      💾 SALVA RUBRICA
-    </button>
-    <p id="esito-salva" class="pie-pagina"></p>
+    <div id="lista-moduli"></div>
   </main>
 
-  <script src="js/rubrica.js?v=5"></script>
-  <script src="js/rubrica_cfg.js?v=5"></script>
+  <script src="js/rubrica.js?v=6"></script>
+  <script src="js/rubrica_cfg.js?v=6"></script>
 </body>
 </html>
