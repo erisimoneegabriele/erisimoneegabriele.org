@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animazione HandSmart</title>
+  <link rel="stylesheet" href="css/guida.css?v=4">
+  <style>
+    .palco { background: #0b0f19; border: 3px solid #60a5fa; border-radius: 18px; padding: 10px; margin-bottom: 12px; }
+    .didascalia { font-size: 1.25rem; font-weight: bold; color: #ffd60a; min-height: 3.4em; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; }
+    .controlli { display: flex; gap: 10px; margin-bottom: 12px; }
+    .controlli button { flex: 1; padding: 14px; font-size: 1.2rem; font-weight: bold; border-radius: 12px; border: 2px solid #fff; color: #fff; background: #1e293b; }
+    .controlli .btn-play { background: #16a34a; }
+    .dito { transition: transform 0.5s ease; }
+  </style>
+</head>
+<body>
+  <a href="handsmart.html" class="btn-casa" aria-label="Torna a HandSmart">🏠</a>
+
+  <main class="contenitore">
+    <header class="intestazione">
+      <h1>🎬 Come funziona HandSmart</h1>
+      <p class="sottotitolo">Dimostrazione animata con voce guida</p>
+    </header>
+
+    <section class="scheda">
+      <div id="didascalia" class="didascalia">Premi AVVIA per vedere l'animazione</div>
+      <div class="palco">
+        <svg id="scena-svg" viewBox="0 0 320 220" role="img" aria-label="Telefono animato">
+          <g id="schermo-hs">
+            <rect x="8" y="8" width="140" height="204" rx="12" fill="#1e1e1e" stroke="#60a5fa" stroke-width="2"/>
+            <text x="78" y="34" fill="#ffd54f" font-size="14" font-weight="bold" text-anchor="middle">HandSmart</text>
+            <circle cx="78" cy="92" r="30" fill="#223154" stroke="#ffd54f" stroke-width="2"/>
+            <text id="anim-emoji" x="78" y="102" font-size="28" text-anchor="middle">🏠</text>
+            <text id="anim-nome" x="78" y="148" fill="#ffffff" font-size="17" font-weight="bold" text-anchor="middle">Famiglia</text>
+            <rect id="tasto-chiama" x="158" y="44" width="154" height="36" rx="8" fill="#2e7d32"/>
+            <text x="235" y="67" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle">📞 CHIAMA</text>
+            <rect id="tasto-chat" x="158" y="86" width="154" height="36" rx="8" fill="#0277bd"/>
+            <text x="235" y="109" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle">💬 APRI CHAT</text>
+            <rect id="tasto-su" x="158" y="128" width="154" height="38" rx="8" fill="#424242"/>
+            <text x="235" y="153" fill="#ffffff" font-size="16" font-weight="bold" text-anchor="middle">▲ SU</text>
+            <rect id="tasto-giu" x="158" y="172" width="154" height="38" rx="8" fill="#424242"/>
+            <text x="235" y="197" fill="#ffffff" font-size="16" font-weight="bold" text-anchor="middle">▼ GIÙ</text>
+          </g>
+          <g id="schermo-wa" visibility="hidden">
+            <rect x="8" y="8" width="234" height="204" rx="12" fill="#0b141a" stroke="#60a5fa" stroke-width="2"/>
+            <text x="24" y="34" fill="#ffffff" font-size="15" font-weight="bold">🩺 Assistenza • WhatsApp</text>
+            <rect x="20" y="54" width="175" height="36" rx="10" fill="#1f2c34"/>
+            <text x="30" y="77" fill="#e2e8f0" font-size="13">Tutto bene oggi?</text>
+            <rect id="bolla-vocale" x="55" y="104" width="175" height="36" rx="10" fill="#005c4b" visibility="hidden"/>
+            <text id="testo-vocale" x="67" y="127" fill="#ffffff" font-size="13" visibility="hidden">🎤 Vocale inviato!</text>
+            <rect x="252" y="16" width="58" height="52" rx="12" fill="#dc2626" stroke="#fff" stroke-width="2"/>
+            <text x="281" y="50" fill="#fff" font-size="24" text-anchor="middle">🏠</text>
+            <rect x="252" y="82" width="58" height="52" rx="12" fill="#16a34a" stroke="#fff" stroke-width="2"/>
+            <text x="281" y="116" fill="#fff" font-size="24" text-anchor="middle">🎤</text>
+            <rect x="252" y="148" width="58" height="52" rx="12" fill="#2563eb" stroke="#fff" stroke-width="2"/>
+            <polygon points="274,162 274,186 294,174" fill="#ffffff"/>
+          </g>
+          <circle id="cursore-dito" class="dito" cx="235" cy="190" r="18" fill="rgba(255,214,10,0.85)" stroke="#ffffff" stroke-width="3"/>
+        </svg>
+      </div>
+      <div class="controlli">
+        <button id="btn-avvia" class="btn-play" type="button">▶ AVVIA</button>
+        <button id="btn-step" type="button">⏭ PASSO SUCCESSIVO</button>
+      </div>
+    </section>
+
+    <nav class="barra-nav">
+      <a href="handsmart_intro.html" class="btn-nav indice">🏠 Indice</a>
+      <a href="handsmart.html" class="btn-nav">🚀 Apri App</a>
+    </nav>
+  </main>
+
+  <script src="js/animazione.js?v=1"></script>
+</body>
+</html>
