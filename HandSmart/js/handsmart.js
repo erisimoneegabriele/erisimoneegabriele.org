@@ -20,7 +20,11 @@ document.addEventListener("DOMContentLoaded", function() {
     }
     const c = prendiContatto(indice);
     elNome.textContent = c.nome;
-    elAvatar.textContent = c.emoji || "👤";
+    if (c.foto) {
+      elAvatar.innerHTML = "<img src='" + c.foto + "' alt='' class='foto-contatto'>";
+    } else {
+      elAvatar.textContent = c.emoji || "👤";
+    }
     elStato.textContent = "Pronto";
     if (leggi) VoceTTS.parla(c.nome);
   }
@@ -30,6 +34,11 @@ document.addEventListener("DOMContentLoaded", function() {
     if (n.length === 10 && n.charAt(0) === "3") n = "39" + n;
     return n;
   }
+
+  document.getElementById("btn-autore").addEventListener("click", function(e) {
+    e.preventDefault();
+    window.open("https:" + doppiaBarra + "wa.me" + sl + "393338954485", "_blank");
+  });
 
   btnTts.addEventListener("click", function() { VoceTTS.alterna(btnTts); });
 
@@ -58,8 +67,8 @@ document.addEventListener("DOMContentLoaded", function() {
     if (typeof CONTATTI === "undefined" || CONTATTI.length === 0) return;
     const c = prendiContatto(indice);
     const num = pulisciNumero(c.telefono);
-    elStato.textContent = "Apro chat vocale...";
-    VoceTTS.parla("Vocale a " + c.nome);
+    elStato.textContent = "Apro chat...";
+    VoceTTS.parla("Apro chat con " + c.nome);
     setTimeout(function() {
       window.location.href = "https:" + doppiaBarra + "wa.me" + sl + num;
     }, 900);

@@ -1,5 +1,6 @@
 const VoceTTS = (function() {
-  let abilitato = false;
+  let abilitato = true;
+  let avviato = false;
 
   function alterna(bottone) {
     abilitato = !abilitato;
@@ -12,15 +13,12 @@ const VoceTTS = (function() {
       bottone.textContent = "🔇 Voce";
       bottone.classList.remove("attivo");
       bottone.setAttribute("aria-pressed", "false");
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     }
   }
 
   function parla(testo) {
-    if (!abilitato) return;
-    if (!("speechSynthesis" in window)) return;
+    if (!abilitato || !("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
     const frase = new SpeechSynthesisUtterance(testo);
     frase.lang = "it-IT";
@@ -28,8 +26,13 @@ const VoceTTS = (function() {
     window.speechSynthesis.speak(frase);
   }
 
-  return {
-    alterna: alterna,
-    parla: parla
-  };
+  document.addEventListener("pointerdown", function() {
+    if (avviato || !abilitato) return;
+    avviato = true;
+    const nome = document.getElementById("nome-contatto");
+    const msg = nome ? "Benvenuto in HandSmart. Contatto: " + nome.textContent : "Benvenuto in HandSmart";
+    parla(msg);
+  }, { once: true });
+
+  return { alterna: alterna, parla: parla };
 })();
