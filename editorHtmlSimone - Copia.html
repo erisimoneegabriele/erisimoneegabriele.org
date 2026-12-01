@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor Blog - Associazione Eri, Simone e Gabriele ETS</title>
+  <link rel="stylesheet" href="css/editor.css">
+</head>
+<body>
+
+  <div class="editor-header">
+    <h1>Editor Articoli Blog - Simone</h1>
+    <div style="display:flex; gap:10px;">
+      <button type="button" class="btn-preview" id="btnAnteprima">👁️ ANTEPRIMA</button>
+      <button type="button" class="btn-save" id="btnSalva">💾 SALVA ARTICOLO (Ctrl+S)</button>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <div id="statusBox" class="status-bar"></div>
+
+    <!-- 1. Titolo e Controlli SEO -->
+    <div class="card">
+      <h2>1. Titolo e Analisi SEO</h2>
+      <div class="form-group">
+        <label for="postTitle">Titolo dell'articolo (H1)</label>
+        <input type="text" id="postTitle" placeholder="Es: Angelo, un ausilio per comunicare" oninput="aggiornaAnalisiSeo()">
+        <div id="seoTitleInfo" class="seo-hint">Caratteri: 0 (consigliati: 30-60)</div>
+      </div>
+      <div class="form-group">
+        <label for="postDesc">Riassunto SEO (Meta Description)</label>
+        <input type="text" id="postDesc" placeholder="Breve descrizione per Google..." oninput="aggiornaAnalisiSeo()">
+        <div id="seoDescInfo" class="seo-hint">Caratteri: 0 (consigliati: 70-160)</div>
+      </div>
+      <div class="form-group">
+        <label for="postDate">Data di pubblicazione</label>
+        <input type="date" id="postDate">
+      </div>
+      <div id="seoKeywordBox" class="seo-box">
+        <strong>Analisi Testo:</strong> <span id="seoTextInfo">0 parole (consigliate: almeno 300).</span> | 
+        <strong>Parola chiave rilevata:</strong> <span id="seoKeyword">-</span>
+      </div>
+    </div>
+
+    <!-- 2. Editor Visuale Completo -->
+    <div class="card">
+      <h2>2. Testo e Media dell'articolo</h2>
+      <div class="toolbar">
+        <button type="button" onclick="formatDoc('undo')" title="Annulla">&#8630;</button>
+        <button type="button" onclick="formatDoc('redo')" title="Ripristina">&#8631;</button>
+        <button type="button" onclick="formatDoc('bold')" title="Grassetto (Ctrl+B)"><b>G</b></button>
+        <button type="button" onclick="formatDoc('italic')" title="Corsivo (Ctrl+I)"><i>C</i></button>
+        <button type="button" onclick="formatDoc('underline')" title="Sottolineato"><u>S</u></button>
+        <button type="button" onclick="formatHeading('h2')">Titolo H2</button>
+        <button type="button" onclick="formatHeading('h3')">Sottotitolo H3</button>
+        <button type="button" onclick="formatParagraph()">Normale</button>
+        <select onchange="cambiaColore(this.value); this.value='';" title="Colore testo" class="toolbar-select">
+          <option value="">🎨 Colore...</option>
+          <option value="#222222">Nero</option>
+          <option value="#1976d2">Blu Sito</option>
+          <option value="#d32f2f">Rosso</option>
+          <option value="#2e7d32">Verde</option>
+        </select>
+        <button type="button" onclick="formatDoc('justifyLeft')" title="Sinistra">&#8676;</button>
+        <button type="button" onclick="formatDoc('justifyCenter')" title="Centro">&#8596;</button>
+        <button type="button" onclick="formatDoc('justifyRight')" title="Destra">&#8677;</button>
+        <button type="button" onclick="formatDoc('insertUnorderedList')">• Elenco</button>
+        <button type="button" onclick="formatDoc('insertOrderedList')">1. Numerato</button>
+        <button type="button" onclick="insertLink()">🔗 Link</button>
+        <button type="button" onclick="apriSelettoreMedia('image')" title="Max 500 KB">📷 Foto</button>
+        <button type="button" onclick="apriSelettoreMedia('audio')" title="Max 2 MB">🎵 Audio</button>
+        <button type="button" onclick="apriSelettoreMedia('video')" title="Max 25 MB">🎬 Video</button>
+        <button type="button" onclick="apriSelettoreMedia('pdf')" title="Max 10 MB">📄 PDF</button>
+        <button type="button" onclick="cleanFormatting()" title="Rimuovi formattazione">🧹 Pulisci</button>
+      </div>
+      <input type="file" id="inlineMediaInput" style="display:none;" onchange="gestisciMediaNelTesto(this)">
+      <div id="editorContent" class="editor-area" contenteditable="true">
+        <p>Scrivi qui il testo del tuo articolo...</p>
+      </div>
+    </div>
+
+    <!-- 3. Immagine di Copertina -->
+    <div class="card">
+      <h2>3. Foto Principale (Copertina in alto)</h2>
+      <div class="form-group">
+        <label for="imgFolder">Sottocartella media dell'articolo (es: angelo_cuneo)</label>
+        <input type="text" id="imgFolder" placeholder="Lascia vuoto per usare blog/immagini_blog/">
+      </div>
+      <div class="img-box">
+        <label for="fileHero">Scegli Foto Principale (Max 500 KB)</label>
+        <input type="file" id="fileHero" accept="image/*" onchange="anteprimaCopertina(this)">
+        <input type="hidden" id="imgHero">
+        <img id="prevHero" class="img-preview" alt="Anteprima Copertina">
+        <label for="altHero" style="margin-top:8px;">Descrizione Foto Principale (per Google e non vedenti)</label>
+        <input type="text" id="altHero" placeholder="es: Angelo con Simone e Eri">
+      </div>
+    </div>
+  </div>
+
+  <script src="js/editor.js"></script>
+  <script src="js/salvataggio.js"></script>
+</body>
+</html>

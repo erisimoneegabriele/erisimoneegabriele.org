@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor Blog - Associazione Eri, Simone e Gabriele ETS</title>
+  <link rel="stylesheet" href="css/editor.css">
+</head>
+<body>
+
+  <div class="editor-header">
+    <h1>Editor HTML e Articoli Blog - Simone Soria</h1>
+  </div>
+
+  <div class="action-bar">
+    <button type="button" id="btnChiaveGithub" style="background:#334155; color:#fff; border:none; padding:10px 14px; border-radius:6px; cursor:pointer; font-weight:600;">🔑 Chiave per salvare online - GitHub</button>
+    <button type="button" class="btn-preview" id="btnAnteprima">👁️ ANTEPRIMA</button>
+    <button type="button" class="btn-save" id="btnSalva">💾 SALVA ARTICOLO (Ctrl+S)</button>
+  </div>
+
+
+  <div class="workspace">
+    <div id="statusBox" class="status-bar"></div>
+
+    <!-- 1. Titolo e Controlli SEO -->
+    <div class="card">
+      <h2>1. Informazioni dell'articolo</h2>
+      <div class="form-group">
+        <label for="postTitle">Titolo dell'articolo</label>
+        <input type="text" id="postTitle" placeholder="Es: Angelo, un ausilio per comunicare" oninput="aggiornaAnalisiSeo()">
+        <div id="seoTitleInfo" class="seo-hint">Caratteri: 0 (consigliati: 30-60)</div>
+      </div>
+      <div class="form-group">
+        <label for="postDesc">Riassunto per Google</label>
+        <input type="text" id="postDesc" placeholder="Breve riassunto dell'articolo..." oninput="aggiornaAnalisiSeo()">
+        <div id="seoDescInfo" class="seo-hint">Caratteri: 0 (consigliati: 70-160)</div>
+      </div>
+      <div class="form-group">
+        <label for="postDate">Data di pubblicazione</label>
+        <input type="date" id="postDate">
+      </div>
+      <div id="seoKeywordBox" class="seo-box">
+        <strong>Analisi Testo:</strong> <span id="seoTextInfo">0 parole (consigliate: almeno 300).</span> | 
+        <strong>Parola chiave rilevata:</strong> <span id="seoKeyword" class="keyword-badge">-</span>
+      </div>
+    </div>
+
+    <!-- 2. Editor Visuale con Barra Fissa -->
+    <div class="card" style="padding-top:0;">
+      <div class="toolbar sticky-toolbar">
+        <button type="button" onclick="formatDoc('undo')" title="Annulla (Ctrl+Z)">↩️ Annulla</button>
+        <button type="button" onclick="formatDoc('redo')" title="Ripristina (Ctrl+Y)">↪️ Ripristina</button>
+        <span class="sep"></span>
+        <button type="button" onclick="formatDoc('bold')" title="Grassetto (Ctrl+B)"><b>B</b></button>
+        <button type="button" onclick="formatDoc('italic')" title="Corsivo (Ctrl+I)"><i>I</i></button>
+        <button type="button" onclick="formatDoc('underline')" title="Sottolineato (Ctrl+U)"><u>U</u></button>
+        <button type="button" onclick="formatHeading('h2')">Titolo</button>
+        <button type="button" onclick="formatHeading('h3')">Sottotitolo</button>
+        <button type="button" onclick="formatParagraph()">Normale</button>
+        <select onchange="cambiaColore(this.value); this.value='';" title="Colore testo" class="toolbar-select">
+          <option value="">🎨 Colore</option>
+          <option value="#222222">Nero</option>
+          <option value="#1976d2">Blu Sito</option>
+          <option value="#d32f2f">Rosso</option>
+          <option value="#2e7d32">Verde</option>
+        </select>
+        <span class="sep"></span>
+        <button type="button" onclick="formatDoc('justifyLeft')" title="Allinea a sinistra">⬅️ Sinistra</button>
+        <button type="button" onclick="formatDoc('justifyCenter')" title="Centra">↔️ Centro</button>
+        <button type="button" onclick="formatDoc('justifyRight')" title="Allinea a destra">➡️ Destra</button>
+        <button type="button" onclick="formatDoc('insertUnorderedList')" title="Elenco puntato">• Elenco</button>
+        <button type="button" onclick="formatDoc('insertOrderedList')" title="Elenco numerato">1. Numerato</button>
+        <span class="sep"></span>
+        <button type="button" onclick="insertLink()">🔗 Link</button>
+        <button type="button" onclick="apriSelettoreMedia('image')" title="Ridimensionamento automatico">📷 Foto</button>
+        <button type="button" onclick="apriSelettoreMedia('audio')" title="Max 2 MB">🎵 Audio</button>
+        <button type="button" onclick="apriSelettoreMedia('video')" title="Max 25 MB">🎬 Video</button>
+        <button type="button" onclick="apriSelettoreMedia('pdf')" title="Max 10 MB">📄 PDF</button>
+        <button type="button" onclick="cleanFormatting()" title="Rimuovi stile">🧹 Pulisci</button>
+		<button type="button" class="btn-author" id="btnAssistenza" onclick="contattaAutore()" title="Assistenza tecnica">📞💬 Simone Soria</button>
+
+      </div>
+      <input type="file" id="inlineMediaInput" style="display:none;" onchange="gestisciMediaNelTesto(this)">
+      <div id="editorContent" class="editor-area" contenteditable="true" data-placeholder="Scrivi qui il testo del tuo articolo..."></div>
+    </div>
+
+    <!-- 3. Immagine di Copertina (ridimensionamento automatico) -->
+    <div class="card">
+      <h2>3. Foto Principale dell'articolo (in alto)</h2>
+      <div class="img-box">
+        <label for="fileHero">Scegli Foto Principale (viene ottimizzata in automatico anche dal telefono)</label>
+        <input type="file" id="fileHero" accept="image/*" onchange="anteprimaCopertina(this)">
+        <input type="hidden" id="imgHero">
+        <img id="prevHero" class="img-preview" alt="Anteprima Copertina">
+        <label for="altHero" style="margin-top:8px;">Descrizione Foto Principale</label>
+        <input type="text" id="altHero" placeholder="es: Angelo con Simone e Eri">
+      </div>
+    </div>
+  </div>
+
+  <footer style="text-align:center; padding:18px 12px; color:#475569; font-size:0.9rem; border-top:1px solid #cbd5e1; margin-top:20px;">
+    <strong>Editor Blog Custom HTML5/JS</strong> &ndash; Progettato e sviluppato da <strong>Simone Soria</strong> (Ing. Informatico) &ndash; Tel: 333 38954485 &ndash; Associazione &ldquo;Eri, Simone e Gabriele&rdquo; ETS
+  </footer>
+
+  <script src="js/editor.js"></script>
+  <script src="js/salvataggio.js"></script>
+</body>
+</html>
