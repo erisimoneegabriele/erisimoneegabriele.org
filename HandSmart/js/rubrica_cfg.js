@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", function() {
   const badge = document.getElementById("badge-agg");
   if (badge) {
-    badge.textContent = "Agg. 01/12 v11 - Caricato: " + new Date().toLocaleTimeString("it-IT");
+    badge.textContent = "Agg. 01/12 v12 - Caricato: " + new Date().toLocaleTimeString("it-IT");
   }
   const esito = document.getElementById("esito-salva");
   const totale = 7;
@@ -69,7 +69,7 @@ document.addEventListener("DOMContentLoaded", function() {
     } catch (err) {}
   });
 
-  document.getElementById("btn-salva").addEventListener("click", function() {
+  function salvaRubrica() {
     const nuova = Array.of();
     for (let i = 0; i < totale; i++) {
       const n = document.getElementById("nome-" + i).value.trim();
@@ -78,6 +78,11 @@ document.addEventListener("DOMContentLoaded", function() {
     }
     if (nuova.length === 0) { esito.textContent = "Inserisci almeno un contatto!"; return; }
     localStorage.setItem("handsmart_rubrica", JSON.stringify(nuova));
-    esito.textContent = "✅ Rubrica salvata! Torna a HandSmart con 🏠";
+    esito.textContent = "✅ Rubrica salvata! Ritorno a HandSmart...";
+    setTimeout(function() { window.location.href = "handsmart.html?v=12"; }, 700);
+  }
+
+  document.querySelectorAll(".btn-salva-rubrica").forEach(function(btn) {
+    btn.addEventListener("click", salvaRubrica);
   });
 });
