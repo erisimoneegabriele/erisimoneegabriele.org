@@ -4,26 +4,34 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rubrica HandSmart</title>
-  <link rel="stylesheet" href="css/guida.css?v=5">
-  <link rel="stylesheet" href="css/rubrica.css?v=5">
+  <link rel="stylesheet" href="css/guida.css?v=11">
+  <style>
+    .campo { width: 100%; padding: 14px; margin: 6px 0; font-size: 1.2rem; border-radius: 12px; border: 2px solid #60a5fa; background: #0b0f19; color: #fff; }
+    .btn-tel { width: 100%; padding: 14px; font-size: 1.15rem; font-weight: bold; border-radius: 12px; border: 2px solid #fff; background: #0284c7; color: #fff; margin-bottom: 8px; }
+    .riga-foto { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+    .anteprima { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid #ffd60a; font-size: 2rem; display: flex; align-items: center; justify-content: center; background: #0b0f19; }
+    .lbl-foto { flex: 1; padding: 14px; background: #334155; border: 2px solid #fff; border-radius: 12px; text-align: center; font-weight: bold; font-size: 1.1rem; }
+  </style>
 </head>
 <body>
   <a href="handsmart.html" class="btn-casa" aria-label="Torna a HandSmart">🏠</a>
-
   <main class="contenitore">
     <header class="intestazione">
       <h1>⚙️ Rubrica</h1>
       <p class="sottotitolo">Compila a mano o scegli dal telefono</p>
-      <p id="badge-agg" style="color:#4ade80; font-size:0.95rem; font-weight:bold; margin-top:6px;">Agg. 01/12 v9</p>
+      <p id="badge-agg" style="color:#4ade80; font-size:0.95rem; font-weight:bold; margin-top:6px;">Agg. 01/12 v11</p>
     </header>
+    <button id="btn-salva" type="button" class="btn-avvia" style="margin-bottom:8px;">💾 SALVA RUBRICA</button>
+    <p id="esito-salva" class="testo-grande" style="color:#ffd60a; text-align:center; margin-bottom:14px; font-weight:bold;"></p>
 
-    <div id="lista-moduli"></div>
-
-    <button id="btn-salva" type="button" class="btn-avvia">💾 SALVA RUBRICA</button>
-    <p id="esito-salva" class="testo-grande" style="text-align:center; color:#ffd60a; font-weight:bold; margin-top:10px;"></p>
+    <section class="scheda"><h2>Contatto 1</h2><button type="button" class="btn-tel" data-i="0">📱 Scegli dal telefono</button><input id="nome-0" class="campo" placeholder="Nome" value="Famiglia"><input id="tel-0" class="campo" type="tel" placeholder="Numero cellulare" value="393330000001"><div class="riga-foto"><div id="prev-0" class="anteprima">🏠</div><label class="lbl-foto">📷 Scegli Foto<input type="file" accept="image/*" data-f="0" hidden></label></div></section>
+    <section class="scheda"><h2>Contatto 2</h2><button type="button" class="btn-tel" data-i="1">📱 Scegli dal telefono</button><input id="nome-1" class="campo" placeholder="Nome" value="Assistenza"><input id="tel-1" class="campo" type="tel" placeholder="Numero cellulare" value="393330000002"><div class="riga-foto"><div id="prev-1" class="anteprima">🩺</div><label class="lbl-foto">📷 Scegli Foto<input type="file" accept="image/*" data-f="1" hidden></label></div></section>
+    <section class="scheda"><h2>Contatto 3</h2><button type="button" class="btn-tel" data-i="2">📱 Scegli dal telefono</button><input id="nome-2" class="campo" placeholder="Nome" value="Simone Soria"><input id="tel-2" class="campo" type="tel" placeholder="Numero cellulare" value="393338954485"><div class="riga-foto"><div id="prev-2" class="anteprima">👨‍💻</div><label class="lbl-foto">📷 Scegli Foto<input type="file" accept="image/*" data-f="2" hidden></label></div></section>
+    <section class="scheda"><h2>Contatto 4</h2><button type="button" class="btn-tel" data-i="3">📱 Scegli dal telefono</button><input id="nome-3" class="campo" placeholder="Nome"><input id="tel-3" class="campo" type="tel" placeholder="Numero cellulare"><div class="riga-foto"><div id="prev-3" class="anteprima">👤</div><label class="lbl-foto">📷 Scegli Foto<input type="file" accept="image/*" data-f="3" hidden></label></div></section>
+    <section class="scheda"><h2>Contatto 5</h2><button type="button" class="btn-tel" data-i="4">📱 Scegli dal telefono</button><input id="nome-4" class="campo" placeholder="Nome"><input id="tel-4" class="campo" type="tel" placeholder="Numero cellulare"><div class="riga-foto"><div id="prev-4" class="anteprima">👤</div><label class="lbl-foto">📷 Scegli Foto<input type="file" accept="image/*" data-f="4" hidden></label></div></section>
+    <section class="scheda"><h2>Contatto 6</h2><button type="button" class="btn-tel" data-i="5">📱 Scegli dal telefono</button><input id="nome-5" class="campo" placeholder="Nome"><input id="tel-5" class="campo" type="tel" placeholder="Numero cellulare"><div class="riga-foto"><div id="prev-5" class="anteprima">👤</div><label class="lbl-foto">📷 Scegli Foto<input type="file" accept="image/*" data-f="5" hidden></label></div></section>
+    <section class="scheda"><h2>Contatto 7</h2><button type="button" class="btn-tel" data-i="6">📱 Scegli dal telefono</button><input id="nome-6" class="campo" placeholder="Nome"><input id="tel-6" class="campo" type="tel" placeholder="Numero cellulare"><div class="riga-foto"><div id="prev-6" class="anteprima">👤</div><label class="lbl-foto">📷 Scegli Foto<input type="file" accept="image/*" data-f="6" hidden></label></div></section>
   </main>
-
-  <script src="js/rubrica.js?v=9"></script>
-  <script src="js/rubrica_cfg.js?v=9"></script>
+  <script src="js/rubrica_cfg.js?v=11"></script>
 </body>
 </html>
