@@ -1,9 +1,8 @@
 document.addEventListener("DOMContentLoaded", function() {
   const badge = document.getElementById("badge-agg");
   if (badge) {
-    badge.textContent = "Agg. 01/12 v7 - Caricato: " + new Date().toLocaleTimeString("it-IT");
+    badge.textContent = "Agg. 01/12 v11 - Caricato: " + new Date().toLocaleTimeString("it-IT");
   }
-  const box = document.getElementById("lista-moduli");
   const esito = document.getElementById("esito-salva");
   const totale = 7;
   const fotoTemp = Array.of("", "", "", "", "", "", "");
@@ -15,7 +14,7 @@ document.addEventListener("DOMContentLoaded", function() {
   function impostaFoto(idx, val) {
     fotoTemp.splice(idx, 1, val);
     const prev = document.getElementById("prev-" + idx);
-    prev.innerHTML = val ? "<img src='" + val + "' class='anteprima'>" : "👤";
+    if (prev) prev.innerHTML = val ? "<img src='" + val + "' class='anteprima'>" : "👤";
   }
 
   function ridimensiona(file, idx) {
@@ -34,26 +33,26 @@ document.addEventListener("DOMContentLoaded", function() {
     lettore.readAsDataURL(file);
   }
 
-  for (let i = 0; i < totale; i++) {
-    const c = prendi(CONTATTI, i) || { nome: "", telefono: "", emoji: "👤", foto: "" };
-    const sec = document.createElement("section");
-    sec.className = "scheda";
-    sec.innerHTML = "<h2>Contatto " + (i + 1) + "</h2>" +
-      "<button type='button' class='btn-tel' data-i='" + i + "'>📱 Scegli dal telefono</button>" +
-      "<input id='nome-" + i + "' class='campo' placeholder='Nome' value='" + c.nome + "'>" +
-      "<input id='tel-" + i + "' class='campo' type='tel' placeholder='Numero cellulare' value='" + c.telefono + "'>" +
-      "<div class='riga-foto'><div id='prev-" + i + "' class='anteprima'>" + (c.emoji || "👤") + "</div>" +
-      "<label class='lbl-foto'>📷 Scegli Foto<input type='file' accept='image/*' data-f='" + i + "' hidden></label></div>";
-    box.appendChild(sec);
-    if (c.foto) impostaFoto(i, c.foto);
-  }
+  try {
+    const salvati = JSON.parse(localStorage.getItem("handsmart_rubrica") || "null");
+    if (Array.isArray(salvati)) {
+      for (let i = 0; i < totale; i++) {
+        const c = prendi(salvati, i);
+        if (c) {
+          document.getElementById("nome-" + i).value = c.nome || "";
+          document.getElementById("tel-" + i).value = c.telefono || "";
+          if (c.foto) impostaFoto(i, c.foto);
+        }
+      }
+    }
+  } catch (e) {}
 
-  box.addEventListener("change", function(e) {
+  document.addEventListener("change", function(e) {
     const idx = e.target.getAttribute("data-f");
     if (idx !== null && e.target.files.length > 0) ridimensiona(e.target.files.item(0), Number(idx));
   });
 
-  box.addEventListener("click", async function(e) {
+  document.addEventListener("click", async function(e) {
     const idx = e.target.getAttribute("data-i");
     if (idx === null) return;
     if (!("contacts" in navigator)) {
