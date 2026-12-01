@@ -1,4 +1,7 @@
 document.addEventListener("DOMContentLoaded", function() {
+  const badge = document.getElementById("badge-agg");
+  if (badge) badge.textContent = "Agg. 01/12 v7 - Caricato: " + new Date().toLocaleTimeString("it-IT");
+
   const box = document.getElementById("lista-moduli");
   const esito = document.getElementById("esito-salva");
   const totale = 7;
