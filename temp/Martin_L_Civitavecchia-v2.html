@@ -15,54 +15,60 @@
       color: #222;
       background-color: #f0f4f8;
       margin: 0;
-      padding: 14px;
+      padding: 16px;
     }
     .container {
-      max-width: 650px;
+      max-width: 680px;
       margin: 0 auto;
       background: #ffffff;
-      padding: 22px 18px;
-      border-radius: 14px;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+      padding: 24px 20px;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
     }
     h1 {
       color: #1a5276;
-      font-size: 1.5em;
+      font-size: 1.6em;
       border-bottom: 2px solid #e1e8ed;
-      padding-bottom: 10px;
+      padding-bottom: 12px;
       margin-top: 0;
     }
     h2 {
-      color: #2471a3;
+      color: #1f618d;
+      font-size: 1.3em;
       margin-top: 28px;
-      font-size: 1.25em;
+      margin-bottom: 12px;
     }
     p {
+      margin-top: 0;
       margin-bottom: 16px;
     }
-    a {
-      color: #1f618d;
+    a.link-app {
+      display: inline-block;
+      color: #154360;
+      background-color: #d6eaf8;
+      padding: 2px 8px;
+      border-radius: 6px;
+      text-decoration: none;
       font-weight: 600;
-      word-break: break-word;
     }
     .highlight-box {
       background-color: #ebf5fb;
-      border-left: 4px solid #3498db;
+      border-left: 5px solid #2980b9;
       padding: 16px;
-      border-radius: 6px;
+      border-radius: 8px;
       margin: 20px 0;
     }
-    .question-card {
-      background-color: #f9fbfc;
-      border: 1px solid #d6eaf8;
-      border-radius: 10px;
+    .card {
+      background-color: #f8f9fa;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
       padding: 16px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
-    .question-title {
+    .card-title {
       font-weight: 700;
       color: #1a5276;
-      font-size: 1.08em;
+      font-size: 1.1em;
       margin-bottom: 8px;
       display: block;
     }
@@ -73,25 +79,17 @@
     li {
       margin-bottom: 8px;
     }
-    label.reply-label {
-      display: block;
-      font-size: 0.85em;
-      font-weight: 600;
-      color: #2471a3;
-      margin-top: 12px;
-      margin-bottom: 5px;
-    }
     textarea {
       width: 100%;
-      min-height: 75px;
-      padding: 10px 12px;
+      min-height: 85px;
+      margin-top: 10px;
+      padding: 12px;
       font-family: inherit;
       font-size: 16px;
-      color: #222;
-      background-color: #ffffff;
-      border: 1.5px solid #aed6f1;
+      border: 1.5px solid #cbd5e1;
       border-radius: 8px;
       resize: vertical;
+      background-color: #ffffff;
     }
     textarea:focus {
       outline: none;
@@ -100,8 +98,6 @@
     }
     .actions {
       margin-top: 28px;
-      padding-top: 20px;
-      border-top: 2px solid #e1e8ed;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -109,13 +105,13 @@
     .btn {
       display: block;
       width: 100%;
-      padding: 15px 18px;
+      padding: 16px;
       font-size: 17px;
       font-weight: 700;
       text-align: center;
       color: #ffffff;
       border: none;
-      border-radius: 10px;
+      border-radius: 12px;
       cursor: pointer;
       text-decoration: none;
     }
@@ -131,6 +127,21 @@
     .btn-email:active {
       background-color: #1f618d;
     }
+    .btn-copy {
+      background-color: #5d6d7e;
+    }
+    .btn-copy:active {
+      background-color: #34495e;
+    }
+    .fallback-box {
+      display: none;
+      margin-top: 16px;
+      padding: 14px;
+      background-color: #fef9e7;
+      border: 1px solid #f7dc6f;
+      border-radius: 10px;
+      font-size: 15px;
+    }
   </style>
 </head>
 <body>
@@ -138,98 +149,127 @@
 <div class="container">
   <h1>Martin L. Civitavecchia</h1>
 
-  <p>Ciao Lucia, come stai?<br>Sei riuscita ad acquistare il piede per il PC? Se vuoi te lo compro io.</p>
+  <p>Ciao Lucia, come stai? Sei riuscita ad acquistare il piede per il PC? Se vuoi te lo compro io.</p>
 
   <div class="highlight-box">
-    <p style="margin-top: 0;"><strong>Novità importanti:</strong> sto imparando a usare l'AI (gratuita, perché non mi va di pagare quelle super high-tech).</p>
-    <p>Ho fatto prima il sito dell'associazione, poi un editor per creare le pagine in automatico, poi un'app per usare il cellulare con una mano (<a href="https://www.erisimoneegabriele.org/HandSmart/intro.html" target="_blank">HandSmart</a>), poi una bozza funzionante di una tastiera virtuale e addirittura una bozza di puntatore oculare basato su webcam (quindi senza infrarossi): tutta roba che fino a un paio di anni fa ci avrei messo 2-3 anni a farla tutta.</p>
+    <p><strong>Novità importanti:</strong> sto imparando a usare l'AI (gratuita, perché non mi va di pagare quelle super high-tech).</p>
+    <p>Ho fatto prima il sito dell'associazione, poi un editor per creare le pagine in automatico, poi un'app per usare il cellulare con una mano (<a class="link-app" href="https://www.erisimoneegabriele.org/HandSmart/intro.html" target="_blank">HandSmart</a>), poi una bozza funzionante di una tastiera virtuale e addirittura una bozza di puntatore oculare basato su webcam (quindi senza infrarossi): tutta roba che fino a un paio di anni fa ci avrei messo 2-3 anni a farla tutta.</p>
     <p style="margin-bottom: 0;">Con questa AI si possono fare belle cose... Quindi ovviamente penso a Martin, che non sono ancora riuscito a farlo comunicare. Se vuoi, e se collaborate, possiamo provarci. Posso buttar giù qualche domanda e iniziamo a ragionare. Sto lavorando anche per un altro ragazzo (a scansione però), ma tra qualche giorno penso di essere libero.</p>
   </div>
 
   <h2>Le domande principali da farsi</h2>
   <p>Dopo tante prove, secondo me i punti chiave su cui ragionare sono questi:</p>
 
-  <div class="question-card">
-    <span class="question-title">1. Modalità di controllo</span>
+  <div class="card">
+    <span class="card-title">1. Modalità di controllo</span>
     Testa / mano / occhi / voce? Qual è meglio?
-    <label class="reply-label" for="q1">La tua risposta:</label>
-    <textarea id="q1" placeholder="Scrivi qui la risposta..."></textarea>
+    <textarea id="r1" placeholder="Scrivi qui la tua risposta..."></textarea>
   </div>
 
-  <div class="question-card">
-    <span class="question-title">2. Numero e tipo di movimenti</span>
+  <div class="card">
+    <span class="card-title">2. Numero e tipo di movimenti</span>
     <ul>
       <li><strong>Con la mano:</strong> 1, 2 o 3 pulsanti?</li>
       <li><strong>Con la testa:</strong> movimenti solo destra-centro-sinistra o anche giù?</li>
       <li><strong>Con gli occhi:</strong> con occhiali (si complicherebbe molto) o senza?</li>
       <li><strong>Con la voce:</strong> quanti suoni ben distinguibili?</li>
     </ul>
-    <label class="reply-label" for="q2">La tua risposta:</label>
-    <textarea id="q2" placeholder="Scrivi qui la risposta..."></textarea>
+    <textarea id="r2" placeholder="Scrivi qui la tua risposta..."></textarea>
   </div>
 
-  <div class="question-card">
-    <span class="question-title">3. Tastiera</span>
+  <div class="card">
+    <span class="card-title">3. Tastiera</span>
     Solo QWERTY o anche altre configurazioni?
-    <label class="reply-label" for="q3">La tua risposta:</label>
-    <textarea id="q3" placeholder="Scrivi qui la risposta..."></textarea>
+    <textarea id="r3" placeholder="Scrivi qui la tua risposta..."></textarea>
   </div>
 
-  <div class="question-card">
-    <span class="question-title">4. Obiettivi essenziali</span>
-    <p style="margin-top: 0;">Solo comunicazione o anche altro? Ad esempio, una volta mi hai chiesto YouTube... Se trovassimo un modo solo per scrivere andrebbe bene lo stesso, o non andrebbe bene perché "non c'è YouTube"?</p>
+  <div class="card">
+    <span class="card-title">4. Obiettivi essenziali</span>
+    <p>Solo comunicazione o anche altro? Ad esempio, una volta mi hai chiesto YouTube... Se trovassimo un modo solo per scrivere andrebbe bene lo stesso, o non andrebbe bene perché "non c'è YouTube"?</p>
     <p style="margin-bottom: 0;">È importante perché la scrittura è una cosa e può anche prescindere dal mouse; invece, per usare altro come YouTube, o devo farti guidare il mouse o devo inventarmi un'interfaccia nuova. Sono mondi diversi, quindi bisogna pensare subito a che strada prendere.</p>
-    <label class="reply-label" for="q4">La tua risposta:</label>
-    <textarea id="q4" placeholder="Scrivi qui la risposta..."></textarea>
+    <textarea id="r4" placeholder="Scrivi qui la tua risposta..."></textarea>
   </div>
 
-  <div class="question-card">
-    <span class="question-title">5. Postazione fissa o portatile</span>
-    <p style="margin-top: 0;">Infine, secondo me molto importante: postazione fissa (computer) o portatile (smartphone/tablet)?</p>
+  <div class="card">
+    <span class="card-title">5. Postazione fissa o portatile</span>
+    <p>Infine, secondo me molto importante: postazione fissa (computer) o portatile (smartphone/tablet)?</p>
     <p style="margin-bottom: 0;">I software che ho sviluppato ora girano su web, quindi anche su cellulare. Ovviamente è più comodo, ma significa schermo piccolo e riflessi della luce esterna: quindi probabilmente sarebbe meglio usare i pulsantoni se vuoi un ausilio portatile.</p>
-    <label class="reply-label" for="q5">La tua risposta:</label>
-    <textarea id="q5" placeholder="Scrivi qui la risposta..."></textarea>
+    <textarea id="r5" placeholder="Scrivi qui la tua risposta..."></textarea>
   </div>
 
-  <div class="question-card">
-    <span class="question-title">Note aggiuntive o piede per il PC</span>
-    <label class="reply-label" for="q6">Altro da aggiungere:</label>
-    <textarea id="q6" placeholder="Scrivi qui eventuali altre note..."></textarea>
+  <div class="card">
+    <span class="card-title">Altre note o commenti (opzionale)</span>
+    <textarea id="note" placeholder="Aggiungi qui eventuali altre osservazioni..."></textarea>
   </div>
 
   <div class="actions">
     <button type="button" class="btn btn-wa" onclick="inviaWhatsApp()">Invia risposte su WhatsApp</button>
-    <button type="button" class="btn btn-email" onclick="inviaEmail()">Invia risposte via Email</button>
+    <a id="linkEmail" class="btn btn-email" href="mailto:soriasimone@gmail.com?subject=Risposte%20Martin%20L.%20Civitavecchia" onclick="aggiornaLinkEmail()">Invia risposte via Email</a>
+    <button type="button" class="btn btn-copy" onclick="copiaTesto()">Copia risposte negli appunti</button>
+  </div>
+
+  <div id="fallbackBox" class="fallback-box">
+    <strong>App Email non configurata sul dispositivo?</strong><br>
+    Il testo è stato copiato negli appunti: puoi incollarlo direttamente in una nuova email per <strong>soriasimone@gmail.com</strong> oppure su WhatsApp.
   </div>
 </div>
 
 <script>
-  function raccogliRisposte() {
-    const r1 = document.getElementById('q1').value.trim() || '-';
-    const r2 = document.getElementById('q2').value.trim() || '-';
-    const r3 = document.getElementById('q3').value.trim() || '-';
-    const r4 = document.getElementById('q4').value.trim() || '-';
-    const r5 = document.getElementById('q5').value.trim() || '-';
-    const r6 = document.getElementById('q6').value.trim() || '-';
+  function raccogliTesto() {
+    const r1 = document.getElementById('r1').value.trim() || '(nessuna risposta)';
+    const r2 = document.getElementById('r2').value.trim() || '(nessuna risposta)';
+    const r3 = document.getElementById('r3').value.trim() || '(nessuna risposta)';
+    const r4 = document.getElementById('r4').value.trim() || '(nessuna risposta)';
+    const r5 = document.getElementById('r5').value.trim() || '(nessuna risposta)';
+    const note = document.getElementById('note').value.trim();
 
-    return "RISPOSTE PER MARTIN:\n\n" +
-           "1. Modalità di controllo:\n" + r1 + "\n\n" +
-           "2. Numero e tipo di movimenti:\n" + r2 + "\n\n" +
-           "3. Tastiera:\n" + r3 + "\n\n" +
-           "4. Obiettivi essenziali:\n" + r4 + "\n\n" +
-           "5. Postazione fissa o portatile:\n" + r5 + "\n\n" +
-           "Note aggiuntive:\n" + r6;
+    let testo = "RISPOSTE PER MARTIN L. CIVITAVECCHIA\n\n";
+    testo += "1. Modalità di controllo:\n" + r1 + "\n\n";
+    testo += "2. Numero e tipo di movimenti:\n" + r2 + "\n\n";
+    testo += "3. Tastiera:\n" + r3 + "\n\n";
+    testo += "4. Obiettivi essenziali:\n" + r4 + "\n\n";
+    testo += "5. Postazione fissa o portatile:\n" + r5;
+
+    if (note) {
+      testo += "\n\nNote aggiuntive:\n" + note;
+    }
+    return testo;
   }
 
   function inviaWhatsApp() {
-    const testo = encodeURIComponent(raccogliRisposte());
-    window.open("https://wa.me/393338954485?text=" + testo, "_blank");
+    const testo = raccogliTesto();
+    const url = "https://api.whatsapp.com/send?phone=393338954485&text=" + encodeURIComponent(testo);
+    window.open(url, '_blank');
   }
 
-  function inviaEmail() {
-    const oggetto = encodeURIComponent("Risposte per Martin");
-    const corpo = encodeURIComponent(raccogliRisposte());
-    window.location.href = "mailto:soriasimone@gmail.com?subject=" + oggetto + "&body=" + corpo;
+  function aggiornaLinkEmail() {
+    const testo = raccogliTesto();
+    const link = document.getElementById('linkEmail');
+    const oggetto = encodeURIComponent("Risposte Martin L. Civitavecchia");
+    const corpo = encodeURIComponent(testo);
+    link.href = "mailto:soriasimone@gmail.com?subject=" + oggetto + "&body=" + corpo;
+    
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(testo).catch(function(){});
+    }
+    document.getElementById('fallbackBox').style.display = 'block';
+  }
+
+  function copiaTesto() {
+    const testo = raccogliTesto();
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(testo).then(function() {
+        alert("Risposte copiate! Ora puoi incollarle dove preferisci (Email o WhatsApp).");
+      });
+    } else {
+      const temp = document.createElement("textarea");
+      temp.value = testo;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      alert("Risposte copiate! Ora puoi incollarle dove preferisci (Email o WhatsApp).");
+    }
   }
 </script>
 
