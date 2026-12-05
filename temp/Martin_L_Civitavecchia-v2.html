@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Martin L. Civitavecchia</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      color: #222;
+      background-color: #f0f4f8;
+      margin: 0;
+      padding: 14px;
+    }
+    .container {
+      max-width: 650px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 22px 18px;
+      border-radius: 14px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+    h1 {
+      color: #1a5276;
+      font-size: 1.5em;
+      border-bottom: 2px solid #e1e8ed;
+      padding-bottom: 10px;
+      margin-top: 0;
+    }
+    h2 {
+      color: #2471a3;
+      margin-top: 28px;
+      font-size: 1.25em;
+    }
+    p {
+      margin-bottom: 16px;
+    }
+    a {
+      color: #1f618d;
+      font-weight: 600;
+      word-break: break-word;
+    }
+    .highlight-box {
+      background-color: #ebf5fb;
+      border-left: 4px solid #3498db;
+      padding: 16px;
+      border-radius: 6px;
+      margin: 20px 0;
+    }
+    .question-card {
+      background-color: #f9fbfc;
+      border: 1px solid #d6eaf8;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .question-title {
+      font-weight: 700;
+      color: #1a5276;
+      font-size: 1.08em;
+      margin-bottom: 8px;
+      display: block;
+    }
+    ul {
+      margin: 8px 0 12px 0;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    label.reply-label {
+      display: block;
+      font-size: 0.85em;
+      font-weight: 600;
+      color: #2471a3;
+      margin-top: 12px;
+      margin-bottom: 5px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 75px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 16px;
+      color: #222;
+      background-color: #ffffff;
+      border: 1.5px solid #aed6f1;
+      border-radius: 8px;
+      resize: vertical;
+    }
+    textarea:focus {
+      outline: none;
+      border-color: #2980b9;
+      box-shadow: 0 0 0 3px rgba(41, 128, 185, 0.15);
+    }
+    .actions {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 2px solid #e1e8ed;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 15px 18px;
+      font-size: 17px;
+      font-weight: 700;
+      text-align: center;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-wa {
+      background-color: #25D366;
+    }
+    .btn-wa:active {
+      background-color: #1ebe5d;
+    }
+    .btn-email {
+      background-color: #2980b9;
+    }
+    .btn-email:active {
+      background-color: #1f618d;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Martin L. Civitavecchia</h1>
+
+  <p>Ciao Lucia, come stai?<br>Sei riuscita ad acquistare il piede per il PC? Se vuoi te lo compro io.</p>
+
+  <div class="highlight-box">
+    <p style="margin-top: 0;"><strong>Novità importanti:</strong> sto imparando a usare l'AI (gratuita, perché non mi va di pagare quelle super high-tech).</p>
+    <p>Ho fatto prima il sito dell'associazione, poi un editor per creare le pagine in automatico, poi un'app per usare il cellulare con una mano (<a href="https://www.erisimoneegabriele.org/HandSmart/intro.html" target="_blank">HandSmart</a>), poi una bozza funzionante di una tastiera virtuale e addirittura una bozza di puntatore oculare basato su webcam (quindi senza infrarossi): tutta roba che fino a un paio di anni fa ci avrei messo 2-3 anni a farla tutta.</p>
+    <p style="margin-bottom: 0;">Con questa AI si possono fare belle cose... Quindi ovviamente penso a Martin, che non sono ancora riuscito a farlo comunicare. Se vuoi, e se collaborate, possiamo provarci. Posso buttar giù qualche domanda e iniziamo a ragionare. Sto lavorando anche per un altro ragazzo (a scansione però), ma tra qualche giorno penso di essere libero.</p>
+  </div>
+
+  <h2>Le domande principali da farsi</h2>
+  <p>Dopo tante prove, secondo me i punti chiave su cui ragionare sono questi:</p>
+
+  <div class="question-card">
+    <span class="question-title">1. Modalità di controllo</span>
+    Testa / mano / occhi / voce? Qual è meglio?
+    <label class="reply-label" for="q1">La tua risposta:</label>
+    <textarea id="q1" placeholder="Scrivi qui la risposta..."></textarea>
+  </div>
+
+  <div class="question-card">
+    <span class="question-title">2. Numero e tipo di movimenti</span>
+    <ul>
+      <li><strong>Con la mano:</strong> 1, 2 o 3 pulsanti?</li>
+      <li><strong>Con la testa:</strong> movimenti solo destra-centro-sinistra o anche giù?</li>
+      <li><strong>Con gli occhi:</strong> con occhiali (si complicherebbe molto) o senza?</li>
+      <li><strong>Con la voce:</strong> quanti suoni ben distinguibili?</li>
+    </ul>
+    <label class="reply-label" for="q2">La tua risposta:</label>
+    <textarea id="q2" placeholder="Scrivi qui la risposta..."></textarea>
+  </div>
+
+  <div class="question-card">
+    <span class="question-title">3. Tastiera</span>
+    Solo QWERTY o anche altre configurazioni?
+    <label class="reply-label" for="q3">La tua risposta:</label>
+    <textarea id="q3" placeholder="Scrivi qui la risposta..."></textarea>
+  </div>
+
+  <div class="question-card">
+    <span class="question-title">4. Obiettivi essenziali</span>
+    <p style="margin-top: 0;">Solo comunicazione o anche altro? Ad esempio, una volta mi hai chiesto YouTube... Se trovassimo un modo solo per scrivere andrebbe bene lo stesso, o non andrebbe bene perché "non c'è YouTube"?</p>
+    <p style="margin-bottom: 0;">È importante perché la scrittura è una cosa e può anche prescindere dal mouse; invece, per usare altro come YouTube, o devo farti guidare il mouse o devo inventarmi un'interfaccia nuova. Sono mondi diversi, quindi bisogna pensare subito a che strada prendere.</p>
+    <label class="reply-label" for="q4">La tua risposta:</label>
+    <textarea id="q4" placeholder="Scrivi qui la risposta..."></textarea>
+  </div>
+
+  <div class="question-card">
+    <span class="question-title">5. Postazione fissa o portatile</span>
+    <p style="margin-top: 0;">Infine, secondo me molto importante: postazione fissa (computer) o portatile (smartphone/tablet)?</p>
+    <p style="margin-bottom: 0;">I software che ho sviluppato ora girano su web, quindi anche su cellulare. Ovviamente è più comodo, ma significa schermo piccolo e riflessi della luce esterna: quindi probabilmente sarebbe meglio usare i pulsantoni se vuoi un ausilio portatile.</p>
+    <label class="reply-label" for="q5">La tua risposta:</label>
+    <textarea id="q5" placeholder="Scrivi qui la risposta..."></textarea>
+  </div>
+
+  <div class="question-card">
+    <span class="question-title">Note aggiuntive o piede per il PC</span>
+    <label class="reply-label" for="q6">Altro da aggiungere:</label>
+    <textarea id="q6" placeholder="Scrivi qui eventuali altre note..."></textarea>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn btn-wa" onclick="inviaWhatsApp()">Invia risposte su WhatsApp</button>
+    <button type="button" class="btn btn-email" onclick="inviaEmail()">Invia risposte via Email</button>
+  </div>
+</div>
+
+<script>
+  function raccogliRisposte() {
+    const r1 = document.getElementById('q1').value.trim() || '-';
+    const r2 = document.getElementById('q2').value.trim() || '-';
+    const r3 = document.getElementById('q3').value.trim() || '-';
+    const r4 = document.getElementById('q4').value.trim() || '-';
+    const r5 = document.getElementById('q5').value.trim() || '-';
+    const r6 = document.getElementById('q6').value.trim() || '-';
+
+    return "RISPOSTE PER MARTIN:\n\n" +
+           "1. Modalità di controllo:\n" + r1 + "\n\n" +
+           "2. Numero e tipo di movimenti:\n" + r2 + "\n\n" +
+           "3. Tastiera:\n" + r3 + "\n\n" +
+           "4. Obiettivi essenziali:\n" + r4 + "\n\n" +
+           "5. Postazione fissa o portatile:\n" + r5 + "\n\n" +
+           "Note aggiuntive:\n" + r6;
+  }
+
+  function inviaWhatsApp() {
+    const testo = encodeURIComponent(raccogliRisposte());
+    window.open("https://wa.me/393338954485?text=" + testo, "_blank");
+  }
+
+  function inviaEmail() {
+    const oggetto = encodeURIComponent("Risposte per Martin");
+    const corpo = encodeURIComponent(raccogliRisposte());
+    window.location.href = "mailto:soriasimone@gmail.com?subject=" + oggetto + "&body=" + corpo;
+  }
+</script>
+
+</body>
+</html>
